@@ -42,7 +42,7 @@ This repository accompanies the technical report:
 
 - **Paper:** [`docs/DetectForge_Research_Paper.pdf`](docs/DetectForge_Research_Paper.pdf)
 - **Title:** *DetectForge: Detection-as-Code with Measurable Proof of Correctness, Coverage and Resilience to Log-Schema Drift*
-- **Author:** Abhay Singh Taknet (`Ahamoris Labs, India` — Technical Report, December 2026)
+- **Author & Company:** Abhay Singh Taknet — **Ahamoris Labs** *(Cybersecurity, India)* · Technical Report, December 2026
 
 | Experiment / Metric | Observed Result |
 |---|---|
@@ -260,13 +260,14 @@ As documented in [`detectforge/README.md`](detectforge/README.md) and Section 7 
 If you reference DetectForge or its methodology in research or engineering work:
 
 ```bibtex
-@techreport{taknet2026detectforge,
-  title       = {DetectForge: Detection-as-Code with Measurable Proof of Correctness, Coverage and Resilience to Log-Schema Drift},
-  author      = {Taknet, Abhay Singh},
-  institution = {Ahamoris Labs},
-  address     = {India},
-  year        = {2026},
-  month       = {December}
+@misc{taknet2026detectforge,
+  title        = {DetectForge: Detection-as-Code with Measurable Proof of Correctness, Coverage and Resilience to Log-Schema Drift},
+  author       = {Taknet, Abhay Singh},
+  organization = {Ahamoris Labs},
+  howpublished = {Ahamoris Labs (Cybersecurity Technical Report)},
+  address      = {India},
+  year         = {2026},
+  month        = {December}
 }
 ```
 
