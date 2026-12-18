@@ -1,0 +1,34 @@
+# Node / Vite frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Python / DetectForge engine
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated DetectForge outputs & downloaded external datasets
+detectforge/build/
+detectforge/reports/
+detectforge/datasets/
+
+# Environment & secrets
+.env
+.env.*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

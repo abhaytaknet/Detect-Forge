@@ -1,0 +1,4 @@
+{"_product": "linux", "_category": "process_creation", "Image": "/bin/bash", "CommandLine": "bash -c 'history -c && history -w'", "ParentImage": "/bin/bash", "User": "alice", "UtcTime": "2025-03-01 08:00:00.000", "Computer": "web-02"}
+{"_product": "linux", "_category": "process_creation", "Image": "/bin/bash", "CommandLine": "bash -c 'export HISTFILESIZE=0'", "ParentImage": "/bin/bash", "User": "alice", "UtcTime": "2025-03-01 08:00:37.000", "Computer": "bastion-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/ln", "CommandLine": "ln -sf /dev/null /root/.bash_history", "ParentImage": "/bin/bash", "User": "root", "UtcTime": "2025-03-01 08:01:14.000", "Computer": "build-03"}
+{"_product": "linux", "_category": "process_creation", "Image": "/bin/bash", "CommandLine": "bash -c 'unset HISTFILE; ./run.sh'", "ParentImage": "/bin/bash", "User": "alice", "UtcTime": "2025-03-01 08:01:51.000", "Computer": "bastion-01"}

@@ -1,0 +1,28 @@
+title: Regsvr32 Loading A Remote Or Scriptlet Payload
+id: 'cd33fca5-60c2-5104-b157-f23078fe1c4c'
+status: stable
+description: Detects regsvr32.exe used with scrobj.dll or a remote /i URL to execute a COM scriptlet without writing a DLL to disk (Squiblydoo style).
+references:
+  - https://attack.mitre.org/techniques/T1218/010/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.defense-evasion
+  - attack.t1218.010
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\regsvr32.exe'
+  selection_args:
+    CommandLine|contains:
+      - 'scrobj.dll'
+      - '/i:http'
+      - '/i:ftp'
+  condition: selection_img and selection_args
+falsepositives:
+  - Rare internal tooling that registers scriptlet components; review the referenced file
+level: high
+data_source: Sysmon Event ID 1 (Process Creation)
+fixtures: fixtures/win_proc_regsvr32_remote_scriptlet

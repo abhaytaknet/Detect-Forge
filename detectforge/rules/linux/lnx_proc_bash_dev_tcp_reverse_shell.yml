@@ -1,0 +1,30 @@
+title: Bash Reverse Shell Via /dev/tcp Or /dev/udp
+id: '05b37958-b60b-5aae-81d8-3e2a545a9d3c'
+status: stable
+description: Detects shell command lines that redirect an interactive shell to a network socket using the bash /dev/tcp or /dev/udp pseudo-devices, the most common one-line reverse shell.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_net:
+    CommandLine|contains:
+      - '/dev/tcp/'
+      - '/dev/udp/'
+  selection_redirect:
+    CommandLine|contains:
+      - '>&'
+      - '0<&'
+      - '<>/dev/'
+  condition: selection_net and selection_redirect
+falsepositives:
+  - Health-check scripts that open /dev/tcp sockets for a port probe and also redirect file descriptors
+level: high
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_bash_dev_tcp_reverse_shell

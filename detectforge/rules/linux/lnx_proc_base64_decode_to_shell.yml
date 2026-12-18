@@ -1,0 +1,23 @@
+title: Base64 Decoded Payload Piped Into A Shell
+id: 'e52f2ad8-dc1f-5896-b44d-bd7e6fbe388c'
+status: stable
+description: Detects base64 -d / --decode output piped into sh, bash, zsh or dash, used to smuggle obfuscated payloads past simple command-line keyword matching.
+references:
+  - https://attack.mitre.org/techniques/T1140/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.defense-evasion
+  - attack.t1140
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|re|i: 'base64\s+(-d|--decode|-D)[^|;]*\|\s*(sudo\s+)?(ba|z|da)?sh\b'
+  condition: selection
+falsepositives:
+  - Deployment tooling that ships scripts as base64 blobs and executes them on the host
+level: high
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_base64_decode_to_shell

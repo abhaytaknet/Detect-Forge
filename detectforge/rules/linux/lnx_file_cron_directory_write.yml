@@ -1,0 +1,39 @@
+title: File Created Or Modified In Cron Locations By Unexpected Process
+id: '9cfe928f-faaf-5f58-82bc-2fb4aae48477'
+status: stable
+description: Detects file writes under cron directories or to /etc/crontab by processes other than package managers and the cron daemon itself.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    TargetFilename|startswith:
+      - '/etc/cron.d/'
+      - '/etc/cron.daily/'
+      - '/etc/cron.hourly/'
+      - '/var/spool/cron/'
+      - '/etc/crontab'
+  filter_system:
+    Image|endswith:
+      - '/dpkg'
+      - '/apt'
+      - '/apt-get'
+      - '/rpm'
+      - '/yum'
+      - '/dnf'
+      - '/cron'
+      - '/crond'
+  condition: selection and not filter_system
+falsepositives:
+  - Administrators editing crontabs with crontab -e or an editor
+  - Configuration management tools writing cron.d files
+level: medium
+data_source: auditd PATH/SYSCALL (file creation) / Sysmon for Linux Event ID 11
+fixtures: fixtures/lnx_file_cron_directory_write

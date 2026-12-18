@@ -1,0 +1,31 @@
+title: SSH authorized_keys Modified By Unexpected Process
+id: 'e27c3457-5d96-5509-b15e-89264a5e15dd'
+status: stable
+description: Detects writes to an authorized_keys file by anything other than sshd, ssh-copy-id or usermod, a persistence step that grants key-based access to the account.
+references:
+  - https://attack.mitre.org/techniques/T1098/004/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.persistence
+  - attack.t1098.004
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith:
+      - '/.ssh/authorized_keys'
+      - '/.ssh/authorized_keys2'
+  filter_legit:
+    Image|endswith:
+      - '/sshd'
+      - '/ssh-copy-id'
+      - '/usermod'
+  condition: selection and not filter_legit
+falsepositives:
+  - Administrators or configuration management adding keys with an editor or script
+  - Cloud-init and provisioning agents injecting keys at first boot
+level: high
+data_source: auditd PATH/SYSCALL (file write) / Sysmon for Linux Event ID 11
+fixtures: fixtures/lnx_file_ssh_authorized_keys_modified

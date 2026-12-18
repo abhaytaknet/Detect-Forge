@@ -1,0 +1,156 @@
+{
+  "logsources": {
+    "linux/-/auth": {
+      "events": 27,
+      "fields": {
+        "program": 27,
+        "message": 27,
+        "UtcTime": 27,
+        "Computer": 27
+      }
+    },
+    "linux/file_event/-": {
+      "events": 84,
+      "fields": {
+        "TargetFilename": 84,
+        "Image": 84,
+        "User": 84,
+        "UtcTime": 84,
+        "Computer": 84
+      }
+    },
+    "linux/network_connection/-": {
+      "events": 28,
+      "fields": {
+        "Image": 28,
+        "DestinationIp": 28,
+        "DestinationPort": 28,
+        "Protocol": 28,
+        "Initiated": 28,
+        "User": 28,
+        "UtcTime": 28,
+        "Computer": 28
+      }
+    },
+    "linux/process_creation/-": {
+      "events": 280,
+      "fields": {
+        "Image": 280,
+        "CommandLine": 280,
+        "ParentImage": 280,
+        "User": 280,
+        "pid": 200,
+        "UtcTime": 280,
+        "Computer": 280
+      }
+    },
+    "windows/-/security": {
+      "events": 82,
+      "fields": {
+        "EventID": 82,
+        "Channel": 82,
+        "NewProcessName": 7,
+        "CommandLine": 7,
+        "UtcTime": 82,
+        "Computer": 82,
+        "TargetUserName": 52,
+        "LogonType": 27,
+        "SubjectUserName": 44,
+        "IpAddress": 12,
+        "TaskName": 13,
+        "TaskContent": 13,
+        "MemberSid": 16,
+        "Message": 2,
+        "Workstation": 3,
+        "SubjectDomainName": 3,
+        "SubjectLogonId": 3
+      }
+    },
+    "windows/-/system": {
+      "events": 29,
+      "fields": {
+        "EventID": 29,
+        "Channel": 29,
+        "ServiceName": 27,
+        "State": 14,
+        "UtcTime": 29,
+        "Computer": 29,
+        "ImagePath": 15,
+        "ServiceType": 6,
+        "StartType": 13,
+        "Message": 2,
+        "AccountName": 1
+      }
+    },
+    "windows/file_event/sysmon": {
+      "events": 29,
+      "fields": {
+        "EventID": 29,
+        "Channel": 29,
+        "TargetFilename": 29,
+        "Image": 29,
+        "User": 29,
+        "UtcTime": 29,
+        "Computer": 29
+      }
+    },
+    "windows/network_connection/sysmon": {
+      "events": 29,
+      "fields": {
+        "EventID": 29,
+        "Channel": 29,
+        "Image": 29,
+        "DestinationIp": 29,
+        "DestinationPort": 29,
+        "Protocol": 29,
+        "Initiated": 29,
+        "User": 29,
+        "UtcTime": 29,
+        "Computer": 29
+      }
+    },
+    "windows/process_access/sysmon": {
+      "events": 32,
+      "fields": {
+        "EventID": 32,
+        "Channel": 32,
+        "SourceImage": 32,
+        "TargetImage": 32,
+        "GrantedAccess": 32,
+        "UtcTime": 32,
+        "Computer": 32
+      }
+    },
+    "windows/process_creation/sysmon": {
+      "events": 476,
+      "fields": {
+        "EventID": 476,
+        "Channel": 476,
+        "User": 476,
+        "Image": 476,
+        "CommandLine": 476,
+        "ParentImage": 476,
+        "ParentCommandLine": 476,
+        "OriginalFileName": 476,
+        "IntegrityLevel": 476,
+        "ProcessId": 340,
+        "UtcTime": 476,
+        "Computer": 476
+      }
+    },
+    "windows/registry_set/sysmon": {
+      "events": 30,
+      "fields": {
+        "EventID": 30,
+        "Channel": 30,
+        "EventType": 30,
+        "TargetObject": 30,
+        "Details": 30,
+        "Image": 30,
+        "User": 30,
+        "UtcTime": 30,
+        "Computer": 30
+      }
+    }
+  }
+}

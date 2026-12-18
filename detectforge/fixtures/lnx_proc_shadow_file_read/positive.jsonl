@@ -1,0 +1,4 @@
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/cat", "CommandLine": "cat /etc/shadow", "ParentImage": "/bin/bash", "User": "www-data", "UtcTime": "2025-03-01 08:00:00.000", "Computer": "web-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/cp", "CommandLine": "cp /etc/shadow /tmp/s", "ParentImage": "/bin/bash", "User": "deploy", "UtcTime": "2025-03-01 08:00:37.000", "Computer": "db-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/base64", "CommandLine": "base64 /etc/shadow", "ParentImage": "/bin/bash", "User": "root", "UtcTime": "2025-03-01 08:01:14.000", "Computer": "bastion-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/tail", "CommandLine": "tail -n 5 /etc/shadow", "ParentImage": "/bin/bash", "User": "bob", "UtcTime": "2025-03-01 08:01:51.000", "Computer": "bastion-01"}

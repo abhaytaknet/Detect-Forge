@@ -1,0 +1,42 @@
+title: Run Key Persistence Pointing To Script Or Temp Payload
+id: 'fc0e8537-574c-5eca-8fc6-fa8986e06ee8'
+status: stable
+description: Detects creation of a Run or RunOnce registry value whose data launches a script interpreter, a LOLBin or a file in a temporary or public directory.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection_key:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+  selection_value:
+    Details|contains:
+      - '\AppData\Local\Temp\'
+      - '\Windows\Temp\'
+      - '\Users\Public\'
+      - '\Windows\Tasks\'
+      - 'powershell'
+      - 'cmd.exe /c'
+      - 'mshta'
+      - 'wscript'
+      - 'cscript'
+      - 'rundll32'
+      - 'regsvr32'
+      - '.vbs'
+      - '.js'
+      - '.bat'
+  condition: selection_key and selection_value
+falsepositives:
+  - Software that registers a launcher script in a Run key (some update helpers and VPN clients)
+  - Developer tools starting from a temp extraction directory
+level: high
+data_source: Sysmon Event ID 13 (Registry Value Set)
+fixtures: fixtures/win_reg_run_key_suspicious_value

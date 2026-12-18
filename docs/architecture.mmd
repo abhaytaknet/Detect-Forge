@@ -1,0 +1,53 @@
+flowchart LR
+    subgraph Authoring["1. Authoring and Telemetry"]
+        R["rules/*.yml\n40 Sigma Rules\nWindows (25) + Linux (15)"]
+        S["specs + builders\nDeterministic Fixture Synth"]
+        P[("Public Datasets\nEVTX-ATTACK-SAMPLES\nMordor")]
+        F["fixtures/<rule>/\npositive.jsonl (154)\nnegative.jsonl (972)"]
+        N["datasets/normalized\nFlat Sysmon-style JSONL"]
+        S --> F
+        P -->|"fetch_datasets.py\nnormalize"| N
+    end
+
+    subgraph Validation["2. Lint and Multi-Target Conversion"]
+        L["detectforge lint\npySigma Validators\nMetadata + Fixture Policy"]
+        C["pySigma Conversion\n120 Queries / 0 Failures"]
+        SPL["Splunk SPL"]
+        EQL["Elastic EQL (ECS)"]
+        LB["DuckDBBackend\nSigma to SQL\nCOALESCE(..., FALSE)"]
+        R --> L
+        R --> C
+        C --> SPL
+        C --> EQL
+        R --> LB
+    end
+
+    subgraph Evaluation["3. Quality Gates, Regression and Schema Drift"]
+        F --> LB
+        N --> LB
+        LB --> M["Metrics Engine\nPrecision / Recall / FPR\nCross-Rule Corpus FP"]
+        M --> G{"Gates and Regression\nvs Base Commit\ngit archive"}
+        K[("schemas/contract.json\nLog-Schema Contract")] --> D
+        F --> D
+        R --> D
+        D["Schema Drift Analyser\nok / degraded / blind\nRename Suggestions + Replay"]
+    end
+
+    subgraph Outputs["4. Coverage Reporting and CI/CD"]
+        NAV["ATT&CK Navigator v4.5\nnavigator_layer.json\nScore = mean(F1 x w) x 100"]
+        H["Commit History\ngit archive Trend"]
+        DASH["Static HTML Dashboard\ndashboard.html"]
+        UI["React + Vite Web Viewer\nsrc/App.tsx"]
+        CI["GitHub Actions CI/CD\nFail PR / Comment / Pages"]
+        M --> NAV
+        D --> NAV
+        M --> H
+        M --> DASH
+        D --> DASH
+        H --> DASH
+        DASH --> UI
+        NAV --> UI
+        L --> CI
+        G --> CI
+        D --> CI
+    end

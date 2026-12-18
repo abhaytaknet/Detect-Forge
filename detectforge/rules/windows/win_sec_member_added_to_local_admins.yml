@@ -1,0 +1,27 @@
+title: Member Added To Local Administrators Group
+id: '3ca6fbcc-6727-5d60-9ac1-46da58decc4f'
+status: stable
+description: Detects Security event 4732 adding a member to the built-in Administrators group by a non-machine account, a typical privilege persistence step after initial access.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetUserName: 'Administrators'
+  filter_machine:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_machine
+falsepositives:
+  - Help-desk staff granting temporary local admin rights through an approved process
+  - Domain join automation (machine accounts are excluded)
+level: high
+data_source: Security Event ID 4732 (Member added to security-enabled local group)
+fixtures: fixtures/win_sec_member_added_to_local_admins

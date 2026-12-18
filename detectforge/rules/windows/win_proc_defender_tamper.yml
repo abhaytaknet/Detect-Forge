@@ -1,0 +1,40 @@
+title: Microsoft Defender Protection Disabled Or Weakened
+id: 'f04b4a0e-f870-59d3-b2a3-e74c2c745ae7'
+status: stable
+description: Detects PowerShell, sc.exe or reg.exe commands that disable Defender real-time monitoring, stop the WinDefend service, set DisableAntiSpyware or add scan exclusions.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_ps:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    CommandLine|contains:
+      - 'DisableRealtimeMonitoring $true'
+      - 'DisableIOAVProtection $true'
+      - 'Add-MpPreference -ExclusionPath'
+  selection_sc:
+    Image|endswith: '\sc.exe'
+    CommandLine|contains|all:
+      - ' stop '
+      - 'windefend'
+  selection_reg:
+    Image|endswith: '\reg.exe'
+    CommandLine|contains|all:
+      - 'DisableAntiSpyware'
+      - ' /d 1'
+  condition: 1 of selection_*
+falsepositives:
+  - Administrators adding temporary scan exclusions for build servers or databases
+  - Third-party AV installers switching Defender into passive mode
+level: high
+data_source: Sysmon Event ID 1 (Process Creation)
+fixtures: fixtures/win_proc_defender_tamper

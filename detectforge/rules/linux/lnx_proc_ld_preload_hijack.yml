@@ -1,0 +1,35 @@
+title: Dynamic Linker Hijack Via ld.so.preload Or LD_PRELOAD In A Writable Path
+id: '9e5d8096-b6cd-5797-b538-b566d77082bb'
+status: stable
+description: Detects writes to /etc/ld.so.preload and LD_PRELOAD pointing into world-writable directories, used by user-land rootkits to hook libc functions.
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.persistence
+  - attack.t1574.006
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+      - '/etc/ld.so.preload'
+      - 'LD_PRELOAD=/tmp'
+      - 'LD_PRELOAD=/dev/shm'
+      - 'LD_PRELOAD=/var/tmp'
+      - 'LD_PRELOAD=/home'
+  filter_readonly:
+    Image|endswith:
+      - '/cat'
+      - '/ls'
+      - '/grep'
+      - '/stat'
+  condition: selection and not filter_readonly
+falsepositives:
+  - Developers testing interposer libraries from their home or temp directories
+  - Debug tooling (memory profilers) that uses LD_PRELOAD from a scratch path
+level: high
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_ld_preload_hijack

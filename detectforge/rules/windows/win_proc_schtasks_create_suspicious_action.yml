@@ -1,0 +1,43 @@
+title: Scheduled Task Created With Suspicious Action
+id: 'e4522c96-1a89-52c8-9a71-6f4027df7b24'
+status: stable
+description: Detects schtasks /create whose command runs a script interpreter, a LOLBin or a binary from a user-writable directory, a frequent persistence and execution technique.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\schtasks.exe'
+  selection_create:
+    CommandLine|contains:
+      - ' /create '
+      - ' -create '
+  selection_action:
+    CommandLine|contains:
+      - 'powershell'
+      - 'cmd /c'
+      - 'cmd.exe /c'
+      - 'mshta'
+      - 'wscript'
+      - 'cscript'
+      - 'rundll32'
+      - 'regsvr32'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  condition: selection_img and selection_create and selection_action
+falsepositives:
+  - Software deployment or backup agents that register tasks pointing at ProgramData or running PowerShell wrappers
+  - IT automation that creates maintenance tasks with cmd /c
+level: medium
+data_source: Sysmon Event ID 1 (Process Creation)
+fixtures: fixtures/win_proc_schtasks_create_suspicious_action

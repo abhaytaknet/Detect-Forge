@@ -1,0 +1,4 @@
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/etc/cron.d/update", "Image": "/bin/bash", "User": "root", "UtcTime": "2025-03-01 08:00:00.000", "Computer": "web-01"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/var/spool/cron/crontabs/root", "Image": "/usr/bin/python3", "User": "root", "UtcTime": "2025-03-01 08:00:37.000", "Computer": "web-01"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/etc/crontab", "Image": "/usr/bin/tee", "User": "root", "UtcTime": "2025-03-01 08:01:14.000", "Computer": "web-01"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/etc/cron.hourly/x", "Image": "/usr/bin/curl", "User": "www-data", "UtcTime": "2025-03-01 08:01:51.000", "Computer": "db-01"}

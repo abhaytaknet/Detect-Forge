@@ -1,0 +1,43 @@
+title: Password Hash File Read Or Copied With A Common Utility
+id: '74c3eb32-7f85-581d-a844-32f3586f701f'
+status: stable
+description: Detects cat, cp, head, tail, grep, base64, scp and similar utilities reading or copying /etc/shadow or /etc/gshadow, the first step of offline password cracking.
+references:
+  - https://attack.mitre.org/techniques/T1003/008/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.credential-access
+  - attack.t1003.008
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_file:
+    CommandLine|contains:
+      - '/etc/shadow'
+      - '/etc/gshadow'
+  selection_tool:
+    Image|endswith:
+      - '/cat'
+      - '/cp'
+      - '/head'
+      - '/tail'
+      - '/less'
+      - '/more'
+      - '/grep'
+      - '/awk'
+      - '/sed'
+      - '/dd'
+      - '/base64'
+      - '/xxd'
+      - '/strings'
+      - '/scp'
+      - '/rsync'
+  condition: selection_file and selection_tool
+falsepositives:
+  - Backup jobs that copy /etc/shadow with rsync or cp
+  - Administrators auditing password ageing fields
+level: high
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_shadow_file_read

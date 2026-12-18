@@ -1,0 +1,712 @@
+{
+  "name": "DetectForge coverage",
+  "versions": {
+    "attack": "15",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Detection coverage measured by DetectForge (40 rules, mean F1 1.00) at commit 37b2fb9. Score = mean(rule F1 x drift weight) x 100; blind rules count as 0.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 100,
+      "comment": "3 rule(s): win_acc_lsass_suspicious_access, win_proc_comsvcs_minidump, win_proc_procdump_lsass",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "3"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1003.008",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_shadow_file_read",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_psexec_service_execution",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_powershell_encoded_command",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1047",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_wmic_process_call_create",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1053.003",
+      "score": 100,
+      "comment": "2 rule(s): lnx_file_cron_directory_write, lnx_proc_cron_persistence_command",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "2"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 100,
+      "comment": "2 rule(s): win_proc_schtasks_create_suspicious_action, win_sec_scheduled_task_created_suspicious",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "2"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_powershell_encoded_command",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_bash_dev_tcp_reverse_shell",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1069.002",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_domain_admin_group_discovery",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 100,
+      "comment": "2 rule(s): win_proc_event_log_clearing, win_sec_audit_log_cleared",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "2"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1070.003",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_shell_history_tampering",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1071",
+      "score": 100,
+      "comment": "1 rule(s): lnx_net_tmp_binary_outbound",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1078.003",
+      "score": 100,
+      "comment": "1 rule(s): lnx_auth_root_ssh_password_login",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1095",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_netcat_shell_exec",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 100,
+      "comment": "1 rule(s): win_sec_member_added_to_local_admins",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1098.004",
+      "score": 100,
+      "comment": "1 rule(s): lnx_file_ssh_authorized_keys_modified",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 100,
+      "comment": "2 rule(s): lnx_proc_download_pipe_to_shell, win_proc_certutil_url_download",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "2"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_net_user_add",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_base64_decode_to_shell",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1197",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_bitsadmin_transfer",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_office_spawns_script_host",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1218.005",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_mshta_remote_or_inline_script",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1218.010",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_regsvr32_remote_scriptlet",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1218.011",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_rundll32_suspicious_load",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_inhibit_system_recovery",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1543.002",
+      "score": 100,
+      "comment": "1 rule(s): lnx_file_systemd_unit_created",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 100,
+      "comment": "1 rule(s): win_sys_service_install_suspicious_binary",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 100,
+      "comment": "2 rule(s): win_file_startup_folder_executable_drop, win_reg_run_key_suspicious_value",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "2"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1548.001",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_setuid_bit_set",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1548.003",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_sudoers_nopasswd_modification",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_defender_tamper",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1566.001",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_office_spawns_script_host",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1569.002",
+      "score": 100,
+      "comment": "1 rule(s): win_proc_psexec_service_execution",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1571",
+      "score": 100,
+      "comment": "1 rule(s): win_net_lolbin_outbound_suspicious_port",
+      "enabled": true,
+      "showSubtechniques": false,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    },
+    {
+      "techniqueID": "T1574.006",
+      "score": 100,
+      "comment": "1 rule(s): lnx_proc_ld_preload_hijack",
+      "enabled": true,
+      "showSubtechniques": true,
+      "metadata": [
+        {
+          "name": "rules",
+          "value": "1"
+        },
+        {
+          "name": "blind",
+          "value": "0"
+        }
+      ],
+      "links": []
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#e5484d",
+      "#f5d90a",
+      "#30a46c"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Blind / unreliable (0-33)",
+      "color": "#e5484d"
+    },
+    {
+      "label": "Partial (34-66)",
+      "color": "#f5d90a"
+    },
+    {
+      "label": "Validated coverage (67-100)",
+      "color": "#30a46c"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "generator",
+      "value": "DetectForge"
+    }
+  ],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

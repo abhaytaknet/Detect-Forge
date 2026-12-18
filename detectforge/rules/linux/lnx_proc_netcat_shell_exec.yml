@@ -1,0 +1,36 @@
+title: Netcat Executing A Shell On Connect
+id: '727fb6cd-4d5c-53c0-8c6f-45c301bc4631'
+status: stable
+description: Detects nc, ncat or netcat started with an option that executes a shell for the remote peer (-e, -c or --exec), the classic bind or reverse shell over a raw TCP channel.
+references:
+  - https://attack.mitre.org/techniques/T1095/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.command-and-control
+  - attack.t1095
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - '/nc'
+      - '/ncat'
+      - '/netcat'
+      - '/nc.traditional'
+  selection_exec:
+    CommandLine|contains:
+      - ' -e /bin/'
+      - ' -e sh'
+      - ' -e bash'
+      - ' -c sh'
+      - ' -c /bin/'
+      - '--exec /bin/'
+      - '--sh-exec'
+  condition: selection_img and selection_exec
+falsepositives:
+  - Penetration testers and CTF participants on authorised hosts
+level: high
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_netcat_shell_exec

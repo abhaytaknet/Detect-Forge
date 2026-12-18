@@ -1,0 +1,4 @@
+{"_product": "linux", "_category": "process_creation", "Image": "/bin/bash", "CommandLine": "bash -c 'echo /tmp/evil.so > /etc/ld.so.preload'", "ParentImage": "/bin/bash", "User": "root", "UtcTime": "2025-03-01 08:00:00.000", "Computer": "web-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/env", "CommandLine": "env LD_PRELOAD=/tmp/hook.so /usr/bin/ssh host", "ParentImage": "/bin/bash", "User": "alice", "UtcTime": "2025-03-01 08:00:37.000", "Computer": "web-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/bin/sh", "CommandLine": "sh -c \"LD_PRELOAD=/dev/shm/x.so ./app\"", "ParentImage": "/bin/bash", "User": "alice", "UtcTime": "2025-03-01 08:01:14.000", "Computer": "bastion-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/tee", "CommandLine": "tee -a /etc/ld.so.preload", "ParentImage": "/bin/bash", "User": "root", "UtcTime": "2025-03-01 08:01:51.000", "Computer": "db-01"}

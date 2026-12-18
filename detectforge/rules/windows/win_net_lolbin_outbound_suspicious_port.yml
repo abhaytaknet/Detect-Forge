@@ -1,0 +1,48 @@
+title: Script Host Or LOLBin Connecting Out On A Known C2 Port
+id: '18977bba-76f1-5ab1-b0df-01a9435a49dc'
+status: stable
+description: Detects PowerShell, rundll32, regsvr32, mshta, cmd or Windows script hosts initiating a connection to a non-private address on ports commonly used by reverse shells and C2 frameworks.
+references:
+  - https://attack.mitre.org/techniques/T1571/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.command-and-control
+  - attack.t1571
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+      - '\mshta.exe'
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  selection_port:
+    DestinationPort:
+      - 4444
+      - 4443
+      - 1337
+      - 31337
+      - 5555
+      - 9001
+  selection_outbound:
+    Initiated: 'true'
+  filter_private:
+    DestinationIp|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+      - '127.0.0.0/8'
+  condition: selection_img and selection_port and selection_outbound and not filter_private
+falsepositives:
+  - Developers testing listeners on public cloud VMs using netcat-style ports
+  - Internal tooling that happens to use port 9001 or 5555
+level: high
+data_source: Sysmon Event ID 3 (Network Connection)
+fixtures: fixtures/win_net_lolbin_outbound_suspicious_port

@@ -1,0 +1,27 @@
+title: PsExec Service Side Execution (PSEXESVC)
+id: '66e76ac3-1f7e-53ef-966e-c3b3103f0b6c'
+status: stable
+description: Detects the PSEXESVC service binary starting or spawning child processes on a host, evidence that PsExec-style remote service execution reached this machine.
+references:
+  - https://attack.mitre.org/techniques/T1569/002/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.execution
+  - attack.t1569.002
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_service:
+    Image|endswith: '\PSEXESVC.exe'
+  selection_children:
+    ParentImage|endswith: '\PSEXESVC.exe'
+  condition: 1 of selection_*
+falsepositives:
+  - Sanctioned administrators using Sysinternals PsExec for remote maintenance
+level: high
+data_source: Sysmon Event ID 1 (Process Creation)
+fixtures: fixtures/win_proc_psexec_service_execution

@@ -1,0 +1,38 @@
+title: Cron Job Written Through A Command Line
+id: '713792a8-64a7-52e5-9971-c22e05d2514a'
+status: stable
+description: Detects shell commands that write, copy or append content into crontab files or cron directories, a simple persistence mechanism on Linux hosts.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_target:
+    CommandLine|contains:
+      - '/etc/cron.d/'
+      - '/etc/cron.daily/'
+      - '/etc/cron.hourly/'
+      - '/var/spool/cron'
+      - '/etc/crontab'
+  selection_write:
+    CommandLine|contains:
+      - 'echo '
+      - 'printf '
+      - 'tee '
+      - '>>'
+      - ' > '
+      - 'cp '
+      - 'mv '
+  condition: selection_target and selection_write
+falsepositives:
+  - Configuration management agents (Ansible, Puppet) that template cron entries via shell commands
+level: medium
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_cron_persistence_command

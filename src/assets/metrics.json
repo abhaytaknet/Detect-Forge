@@ -1,0 +1,1581 @@
+{
+  "generated_at": "2026-11-03T17:57:07+00:00",
+  "git": {
+    "commit": "37b2fb97440556dea945638a4694ad5e21d797c7",
+    "short": "37b2fb9",
+    "subject": "docs: README, demo script, portfolio material",
+    "dirty": false
+  },
+  "summary": {
+    "rules": 40,
+    "techniques": 36,
+    "parent_techniques": 27,
+    "positives": 154,
+    "negatives": 972,
+    "mean_precision": 1.0,
+    "mean_recall": 1.0,
+    "mean_f1": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_fpr": 0.0,
+    "corpus_fp": 0,
+    "windows_rules": 25,
+    "linux_rules": 15
+  },
+  "rules": {
+    "e89b950e-6154-5de6-ab4e-97411b8a520b": {
+      "id": "e89b950e-6154-5de6-ab4e-97411b8a520b",
+      "stem": "lnx_auth_root_ssh_password_login",
+      "title": "Successful SSH Login As Root With A Password",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/-/auth",
+      "techniques": [
+        "T1078.003"
+      ],
+      "tactics": [
+        "initial-access"
+      ],
+      "data_source": "Linux auth log (/var/log/auth.log or /var/log/secure) - sshd",
+      "falsepositives": [
+        "Documented break-glass procedures that allow root password login from a management network"
+      ],
+      "fields": [
+        "message",
+        "program"
+      ],
+      "rule_hash": "a44c9f1b0927",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "9cfe928f-faaf-5f58-82bc-2fb4aae48477": {
+      "id": "9cfe928f-faaf-5f58-82bc-2fb4aae48477",
+      "stem": "lnx_file_cron_directory_write",
+      "title": "File Created Or Modified In Cron Locations By Unexpected Process",
+      "level": "medium",
+      "platform": "linux",
+      "logsource": "linux/file_event/-",
+      "techniques": [
+        "T1053.003"
+      ],
+      "tactics": [
+        "persistence"
+      ],
+      "data_source": "auditd PATH/SYSCALL (file creation) / Sysmon for Linux Event ID 11",
+      "falsepositives": [
+        "Administrators editing crontabs with crontab -e or an editor",
+        "Configuration management tools writing cron.d files"
+      ],
+      "fields": [
+        "Image",
+        "TargetFilename"
+      ],
+      "rule_hash": "0a5a745dc484",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "e27c3457-5d96-5509-b15e-89264a5e15dd": {
+      "id": "e27c3457-5d96-5509-b15e-89264a5e15dd",
+      "stem": "lnx_file_ssh_authorized_keys_modified",
+      "title": "SSH authorized_keys Modified By Unexpected Process",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/file_event/-",
+      "techniques": [
+        "T1098.004"
+      ],
+      "tactics": [
+        "persistence"
+      ],
+      "data_source": "auditd PATH/SYSCALL (file write) / Sysmon for Linux Event ID 11",
+      "falsepositives": [
+        "Administrators or configuration management adding keys with an editor or script",
+        "Cloud-init and provisioning agents injecting keys at first boot"
+      ],
+      "fields": [
+        "Image",
+        "TargetFilename"
+      ],
+      "rule_hash": "9df840eff55f",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "cf994760-2e1b-50d1-98a8-f1acebebfbfd": {
+      "id": "cf994760-2e1b-50d1-98a8-f1acebebfbfd",
+      "stem": "lnx_file_systemd_unit_created",
+      "title": "Systemd Service Unit Created By Unexpected Process",
+      "level": "medium",
+      "platform": "linux",
+      "logsource": "linux/file_event/-",
+      "techniques": [
+        "T1543.002"
+      ],
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "data_source": "auditd PATH/SYSCALL (file creation) / Sysmon for Linux Event ID 11",
+      "falsepositives": [
+        "Administrators or configuration management creating legitimate units by hand or by template"
+      ],
+      "fields": [
+        "Image",
+        "TargetFilename"
+      ],
+      "rule_hash": "8ae4efc7d52b",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "33b218b8-a876-5786-9138-8d1881236b1f": {
+      "id": "33b218b8-a876-5786-9138-8d1881236b1f",
+      "stem": "lnx_net_tmp_binary_outbound",
+      "title": "Binary Running From A Temporary Directory Connecting Out",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/network_connection/-",
+      "techniques": [
+        "T1071"
+      ],
+      "tactics": [
+        "command-and-control"
+      ],
+      "data_source": "Sysmon for Linux Event ID 3 (network connection) / auditd SOCKADDR",
+      "falsepositives": [
+        "CI jobs or test binaries compiled in /tmp that call public endpoints"
+      ],
+      "fields": [
+        "DestinationIp",
+        "Image",
+        "Initiated"
+      ],
+      "rule_hash": "3c78e285addb",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "e52f2ad8-dc1f-5896-b44d-bd7e6fbe388c": {
+      "id": "e52f2ad8-dc1f-5896-b44d-bd7e6fbe388c",
+      "stem": "lnx_proc_base64_decode_to_shell",
+      "title": "Base64 Decoded Payload Piped Into A Shell",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1140"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Deployment tooling that ships scripts as base64 blobs and executes them on the host"
+      ],
+      "fields": [
+        "CommandLine"
+      ],
+      "rule_hash": "55b57e6ce621",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "05b37958-b60b-5aae-81d8-3e2a545a9d3c": {
+      "id": "05b37958-b60b-5aae-81d8-3e2a545a9d3c",
+      "stem": "lnx_proc_bash_dev_tcp_reverse_shell",
+      "title": "Bash Reverse Shell Via /dev/tcp Or /dev/udp",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1059.004"
+      ],
+      "tactics": [
+        "execution"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Health-check scripts that open /dev/tcp sockets for a port probe and also redirect file descriptors"
+      ],
+      "fields": [
+        "CommandLine"
+      ],
+      "rule_hash": "1b7db0bedae7",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "713792a8-64a7-52e5-9971-c22e05d2514a": {
+      "id": "713792a8-64a7-52e5-9971-c22e05d2514a",
+      "stem": "lnx_proc_cron_persistence_command",
+      "title": "Cron Job Written Through A Command Line",
+      "level": "medium",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1053.003"
+      ],
+      "tactics": [
+        "execution",
+        "persistence"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Configuration management agents (Ansible, Puppet) that template cron entries via shell commands"
+      ],
+      "fields": [
+        "CommandLine"
+      ],
+      "rule_hash": "e134e89c2930",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "11bb6212-6cb1-5097-b306-fb3f33bffd96": {
+      "id": "11bb6212-6cb1-5097-b306-fb3f33bffd96",
+      "stem": "lnx_proc_download_pipe_to_shell",
+      "title": "Remote Script Downloaded And Piped Straight Into A Shell",
+      "level": "medium",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1105"
+      ],
+      "tactics": [
+        "command-and-control"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Vendor install one-liners (for example official installers for developer tooling)",
+        "Bootstrap scripts in provisioning pipelines"
+      ],
+      "fields": [
+        "CommandLine"
+      ],
+      "rule_hash": "4023622069cd",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "9e5d8096-b6cd-5797-b538-b566d77082bb": {
+      "id": "9e5d8096-b6cd-5797-b538-b566d77082bb",
+      "stem": "lnx_proc_ld_preload_hijack",
+      "title": "Dynamic Linker Hijack Via ld.so.preload Or LD_PRELOAD In A Writable Path",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1574.006"
+      ],
+      "tactics": [
+        "persistence"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Developers testing interposer libraries from their home or temp directories",
+        "Debug tooling (memory profilers) that uses LD_PRELOAD from a scratch path"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "042d7e9fcf1a",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "727fb6cd-4d5c-53c0-8c6f-45c301bc4631": {
+      "id": "727fb6cd-4d5c-53c0-8c6f-45c301bc4631",
+      "stem": "lnx_proc_netcat_shell_exec",
+      "title": "Netcat Executing A Shell On Connect",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1095"
+      ],
+      "tactics": [
+        "command-and-control"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Penetration testers and CTF participants on authorised hosts"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "4b3409c6b2f9",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "cd431c5a-3ea7-5e73-8bfa-74723ae27678": {
+      "id": "cd431c5a-3ea7-5e73-8bfa-74723ae27678",
+      "stem": "lnx_proc_setuid_bit_set",
+      "title": "SetUID Or SetGID Bit Set With chmod",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1548.001"
+      ],
+      "tactics": [
+        "privilege-escalation"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Package installation scripts and hardening tools that set setuid on known system binaries"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "36716a04639e",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 4,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "74c3eb32-7f85-581d-a844-32f3586f701f": {
+      "id": "74c3eb32-7f85-581d-a844-32f3586f701f",
+      "stem": "lnx_proc_shadow_file_read",
+      "title": "Password Hash File Read Or Copied With A Common Utility",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1003.008"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Backup jobs that copy /etc/shadow with rsync or cp",
+        "Administrators auditing password ageing fields"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "a641010c24d8",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 4,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "574ef73d-ccd5-5e15-a5e9-b92b57053e12": {
+      "id": "574ef73d-ccd5-5e15-a5e9-b92b57053e12",
+      "stem": "lnx_proc_shell_history_tampering",
+      "title": "Shell History Cleared Or Disabled",
+      "level": "medium",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1070.003"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Users deliberately clearing their own history on shared jump hosts",
+        "Hardening scripts that set HISTSIZE=0 for service accounts"
+      ],
+      "fields": [
+        "CommandLine"
+      ],
+      "rule_hash": "4f51ee773a86",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 4,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "55beadb4-c742-59b4-9172-61601526746c": {
+      "id": "55beadb4-c742-59b4-9172-61601526746c",
+      "stem": "lnx_proc_sudoers_nopasswd_modification",
+      "title": "Passwordless Sudo Rule Written To sudoers",
+      "level": "high",
+      "platform": "linux",
+      "logsource": "linux/process_creation/-",
+      "techniques": [
+        "T1548.003"
+      ],
+      "tactics": [
+        "privilege-escalation"
+      ],
+      "data_source": "auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)",
+      "falsepositives": [
+        "Provisioning scripts that deliberately create sudoers.d drop-ins for automation users"
+      ],
+      "fields": [
+        "CommandLine"
+      ],
+      "rule_hash": "cd81b29d517a",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "f1b5ce50-a2d4-580e-af52-9e5ef89dc266": {
+      "id": "f1b5ce50-a2d4-580e-af52-9e5ef89dc266",
+      "stem": "win_acc_lsass_suspicious_access",
+      "title": "Suspicious Process Access To LSASS",
+      "level": "critical",
+      "platform": "windows",
+      "logsource": "windows/process_access/-",
+      "techniques": [
+        "T1003.001"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "data_source": "Sysmon Event ID 10 (Process Access)",
+      "falsepositives": [
+        "Third-party EDR/AV agents that read LSASS memory (add their install paths to filter_trusted)",
+        "Legitimate crash-dump tooling used by administrators"
+      ],
+      "fields": [
+        "GrantedAccess",
+        "SourceImage",
+        "TargetImage"
+      ],
+      "rule_hash": "2a3b1d8b723c",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 26,
+      "positives": 6,
+      "negatives": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 946,
+      "corpus_fp_examples": []
+    },
+    "51b4a8c9-a020-5b83-849f-3a506e62e857": {
+      "id": "51b4a8c9-a020-5b83-849f-3a506e62e857",
+      "stem": "win_file_startup_folder_executable_drop",
+      "title": "Executable Or Script Written To Startup Folder",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/file_event/-",
+      "techniques": [
+        "T1547.001"
+      ],
+      "tactics": [
+        "persistence"
+      ],
+      "data_source": "Sysmon Event ID 11 (File Create)",
+      "falsepositives": [
+        "Users pinning a program shortcut to Startup through Explorer",
+        "Software installers that are not MSI based"
+      ],
+      "fields": [
+        "Image",
+        "TargetFilename"
+      ],
+      "rule_hash": "3e9667123eb2",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 4,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "18977bba-76f1-5ab1-b0df-01a9435a49dc": {
+      "id": "18977bba-76f1-5ab1-b0df-01a9435a49dc",
+      "stem": "win_net_lolbin_outbound_suspicious_port",
+      "title": "Script Host Or LOLBin Connecting Out On A Known C2 Port",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/network_connection/-",
+      "techniques": [
+        "T1571"
+      ],
+      "tactics": [
+        "command-and-control"
+      ],
+      "data_source": "Sysmon Event ID 3 (Network Connection)",
+      "falsepositives": [
+        "Developers testing listeners on public cloud VMs using netcat-style ports",
+        "Internal tooling that happens to use port 9001 or 5555"
+      ],
+      "fields": [
+        "DestinationIp",
+        "DestinationPort",
+        "Image",
+        "Initiated"
+      ],
+      "rule_hash": "52b03fc20ce8",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 4,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "981e1e56-df81-5159-8259-e40baa12262e": {
+      "id": "981e1e56-df81-5159-8259-e40baa12262e",
+      "stem": "win_proc_bitsadmin_transfer",
+      "title": "BITS Job Used For Download Or Command Execution",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1197"
+      ],
+      "tactics": [
+        "defense-evasion",
+        "persistence"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Software updaters and deployment scripts that deliberately use BITS for bandwidth-friendly downloads"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "e64abe2f4279",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "8619dfb2-64d1-58ee-b4b6-a80e8e36e177": {
+      "id": "8619dfb2-64d1-58ee-b4b6-a80e8e36e177",
+      "stem": "win_proc_certutil_url_download",
+      "title": "Certutil Used To Download A File From A URL",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1105"
+      ],
+      "tactics": [
+        "command-and-control"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Software packaging scripts that fetch certificate revocation lists or trust lists over HTTP"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image",
+        "OriginalFileName"
+      ],
+      "rule_hash": "17cb6da4ed7e",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 3,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "52d881d2-c7df-56ef-8c4b-3ef1eeba9229": {
+      "id": "52d881d2-c7df-56ef-8c4b-3ef1eeba9229",
+      "stem": "win_proc_comsvcs_minidump",
+      "title": "Credential Dump Via Rundll32 comsvcs.dll MiniDump",
+      "level": "critical",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1003.001"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Authorised red-team or crash-dump collection activity (confirm with the incident ticket)"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "795e08e1aa26",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "positives": 3,
+      "negatives": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 949,
+      "corpus_fp_examples": []
+    },
+    "f04b4a0e-f870-59d3-b2a3-e74c2c745ae7": {
+      "id": "f04b4a0e-f870-59d3-b2a3-e74c2c745ae7",
+      "stem": "win_proc_defender_tamper",
+      "title": "Microsoft Defender Protection Disabled Or Weakened",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1562.001"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Administrators adding temporary scan exclusions for build servers or databases",
+        "Third-party AV installers switching Defender into passive mode"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "bba7f5417766",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 4,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "f4168d58-3172-5526-9e1c-d37cd11bd76f": {
+      "id": "f4168d58-3172-5526-9e1c-d37cd11bd76f",
+      "stem": "win_proc_domain_admin_group_discovery",
+      "title": "Privileged Domain Group Enumeration With net group",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1069.002"
+      ],
+      "tactics": [
+        "discovery"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Administrators auditing privileged group membership from admin workstations"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "a09cbf651cc9",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "e343177c-5d2e-5c76-85f5-0dedd343c7f6": {
+      "id": "e343177c-5d2e-5c76-85f5-0dedd343c7f6",
+      "stem": "win_proc_event_log_clearing",
+      "title": "Windows Event Logs Cleared Via Command Line",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1070.001"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Lab or imaging workflows that reset logs after provisioning",
+        "Log rotation scripts on audit-exempt hosts"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "7a1970fd1d04",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "0ecd0d4e-3ef4-566b-8fd9-c3ae77be75c0": {
+      "id": "0ecd0d4e-3ef4-566b-8fd9-c3ae77be75c0",
+      "stem": "win_proc_inhibit_system_recovery",
+      "title": "System Recovery Inhibited (Shadow Copies, Boot Recovery, Backup Catalog)",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1490"
+      ],
+      "tactics": [
+        "impact"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Storage administrators pruning shadow copies to free disk space (typically from a known admin host)"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "41f62bdb39ad",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 5,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "2467b732-2fab-5a8f-a5bc-b0918c57551e": {
+      "id": "2467b732-2fab-5a8f-a5bc-b0918c57551e",
+      "stem": "win_proc_mshta_remote_or_inline_script",
+      "title": "Mshta Executing Remote Or Inline Script",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1218.005"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Legacy line-of-business applications that still ship HTA front-ends loaded from an intranet URL"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image",
+        "OriginalFileName"
+      ],
+      "rule_hash": "26d593c8c918",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "positives": 5,
+      "negatives": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 949,
+      "corpus_fp_examples": []
+    },
+    "9230c818-f2c7-54da-a886-f7df2408f2d1": {
+      "id": "9230c818-f2c7-54da-a886-f7df2408f2d1",
+      "stem": "win_proc_net_user_add",
+      "title": "Local User Account Created With net user /add",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1136.001"
+      ],
+      "tactics": [
+        "persistence"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Help-desk or provisioning scripts that create local service accounts"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "03d4bab72967",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 4,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "ff926a64-c8c4-5036-95f0-a7faa55ce683": {
+      "id": "ff926a64-c8c4-5036-95f0-a7faa55ce683",
+      "stem": "win_proc_office_spawns_script_host",
+      "title": "Office Application Spawns Shell Or Script Host",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1566.001",
+        "T1204.002"
+      ],
+      "tactics": [
+        "initial-access",
+        "execution"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Excel or Access solutions with legitimate VBA that shells out to cmd.exe (inventory and allow-list by document path)",
+        "Outlook add-ins that launch helper scripts"
+      ],
+      "fields": [
+        "Image",
+        "ParentImage"
+      ],
+      "rule_hash": "48a5cf0c9768",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 26,
+      "positives": 5,
+      "negatives": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 946,
+      "corpus_fp_examples": []
+    },
+    "97332d1d-8ad1-5633-86a3-fc19e96da67a": {
+      "id": "97332d1d-8ad1-5633-86a3-fc19e96da67a",
+      "stem": "win_proc_powershell_encoded_command",
+      "title": "PowerShell Launched With Encoded Command",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1059.001",
+        "T1027"
+      ],
+      "tactics": [
+        "execution",
+        "defense-evasion"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Endpoint management agents (SCCM, Intune) that wrap scripts in encoded commands - excluded by parent process",
+        "Legacy administrator scripts that pass encoded payloads through scheduled jobs"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image",
+        "ParentImage"
+      ],
+      "rule_hash": "06000f2bec3b",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 26,
+      "positives": 4,
+      "negatives": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 946,
+      "corpus_fp_examples": []
+    },
+    "b06cc585-a23f-5044-8ac4-3db2dcfe0625": {
+      "id": "b06cc585-a23f-5044-8ac4-3db2dcfe0625",
+      "stem": "win_proc_procdump_lsass",
+      "title": "Procdump Targeting LSASS",
+      "level": "critical",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1003.001"
+      ],
+      "tactics": [
+        "credential-access"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Authorised incident responders collecting LSASS dumps with a ticket",
+        "Dumps addressed by PID are not attributable at this log source and are not covered (see README)"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image",
+        "OriginalFileName"
+      ],
+      "rule_hash": "b66d46a8b5de",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "positives": 3,
+      "negatives": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 949,
+      "corpus_fp_examples": []
+    },
+    "66e76ac3-1f7e-53ef-966e-c3b3103f0b6c": {
+      "id": "66e76ac3-1f7e-53ef-966e-c3b3103f0b6c",
+      "stem": "win_proc_psexec_service_execution",
+      "title": "PsExec Service Side Execution (PSEXESVC)",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1569.002",
+        "T1021.002"
+      ],
+      "tactics": [
+        "execution",
+        "lateral-movement"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Sanctioned administrators using Sysinternals PsExec for remote maintenance"
+      ],
+      "fields": [
+        "Image",
+        "ParentImage"
+      ],
+      "rule_hash": "996d807e8481",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "cd33fca5-60c2-5104-b157-f23078fe1c4c": {
+      "id": "cd33fca5-60c2-5104-b157-f23078fe1c4c",
+      "stem": "win_proc_regsvr32_remote_scriptlet",
+      "title": "Regsvr32 Loading A Remote Or Scriptlet Payload",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1218.010"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Rare internal tooling that registers scriptlet components; review the referenced file"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "de1d5b319d7c",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "positives": 3,
+      "negatives": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 949,
+      "corpus_fp_examples": []
+    },
+    "9a0cc99d-2b62-5a89-b352-7a4300072282": {
+      "id": "9a0cc99d-2b62-5a89-b352-7a4300072282",
+      "stem": "win_proc_rundll32_suspicious_load",
+      "title": "Rundll32 Loading Script Or User-Writable Path Payload",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1218.011"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Installers that stage helper DLLs in %TEMP% and call them with rundll32",
+        "Vendor agents installed under ProgramData"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "3720cfcebff2",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "e4522c96-1a89-52c8-9a71-6f4027df7b24": {
+      "id": "e4522c96-1a89-52c8-9a71-6f4027df7b24",
+      "stem": "win_proc_schtasks_create_suspicious_action",
+      "title": "Scheduled Task Created With Suspicious Action",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1053.005"
+      ],
+      "tactics": [
+        "execution",
+        "persistence"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Software deployment or backup agents that register tasks pointing at ProgramData or running PowerShell wrappers",
+        "IT automation that creates maintenance tasks with cmd /c"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "rule_hash": "c0a21696d189",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "e0579d1a-59b9-5c1c-83f5-c1b2ceaa62c8": {
+      "id": "e0579d1a-59b9-5c1c-83f5-c1b2ceaa62c8",
+      "stem": "win_proc_wmic_process_call_create",
+      "title": "WMIC Used To Create A Process",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/process_creation/-",
+      "techniques": [
+        "T1047"
+      ],
+      "tactics": [
+        "execution"
+      ],
+      "data_source": "Sysmon Event ID 1 (Process Creation)",
+      "falsepositives": [
+        "Legacy inventory or deployment scripts that launch installers through WMIC"
+      ],
+      "fields": [
+        "CommandLine",
+        "Image",
+        "OriginalFileName"
+      ],
+      "rule_hash": "2f7b21f65736",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "fc0e8537-574c-5eca-8fc6-fa8986e06ee8": {
+      "id": "fc0e8537-574c-5eca-8fc6-fa8986e06ee8",
+      "stem": "win_reg_run_key_suspicious_value",
+      "title": "Run Key Persistence Pointing To Script Or Temp Payload",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/registry_set/-",
+      "techniques": [
+        "T1547.001"
+      ],
+      "tactics": [
+        "persistence"
+      ],
+      "data_source": "Sysmon Event ID 13 (Registry Value Set)",
+      "falsepositives": [
+        "Software that registers a launcher script in a Run key (some update helpers and VPN clients)",
+        "Developer tools starting from a temp extraction directory"
+      ],
+      "fields": [
+        "Details",
+        "TargetObject"
+      ],
+      "rule_hash": "398a5e4aaf18",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "positives": 5,
+      "negatives": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 947,
+      "corpus_fp_examples": []
+    },
+    "303bd15a-ed24-575f-a1d9-6e0475f62cd5": {
+      "id": "303bd15a-ed24-575f-a1d9-6e0475f62cd5",
+      "stem": "win_sec_audit_log_cleared",
+      "title": "Security Audit Log Cleared",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/-/security",
+      "techniques": [
+        "T1070.001"
+      ],
+      "tactics": [
+        "defense-evasion"
+      ],
+      "data_source": "Security Event ID 1102 (Audit log cleared)",
+      "falsepositives": [
+        "Documented log-archival procedures that clear the Security log after export"
+      ],
+      "fields": [
+        "EventID"
+      ],
+      "rule_hash": "a311e256eb43",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "3ca6fbcc-6727-5d60-9ac1-46da58decc4f": {
+      "id": "3ca6fbcc-6727-5d60-9ac1-46da58decc4f",
+      "stem": "win_sec_member_added_to_local_admins",
+      "title": "Member Added To Local Administrators Group",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/-/security",
+      "techniques": [
+        "T1098"
+      ],
+      "tactics": [
+        "persistence"
+      ],
+      "data_source": "Security Event ID 4732 (Member added to security-enabled local group)",
+      "falsepositives": [
+        "Help-desk staff granting temporary local admin rights through an approved process",
+        "Domain join automation (machine accounts are excluded)"
+      ],
+      "fields": [
+        "EventID",
+        "SubjectUserName",
+        "TargetUserName"
+      ],
+      "rule_hash": "f530a1bf81b4",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 3,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "cfced623-0039-5554-902d-77ca89beed23": {
+      "id": "cfced623-0039-5554-902d-77ca89beed23",
+      "stem": "win_sec_scheduled_task_created_suspicious",
+      "title": "Scheduled Task Registered With Suspicious Command",
+      "level": "medium",
+      "platform": "windows",
+      "logsource": "windows/-/security",
+      "techniques": [
+        "T1053.005"
+      ],
+      "tactics": [
+        "execution",
+        "persistence"
+      ],
+      "data_source": "Security Event ID 4698 (Scheduled task created)",
+      "falsepositives": [
+        "IT automation platforms that register tasks wrapping cmd.exe or PowerShell"
+      ],
+      "fields": [
+        "EventID",
+        "TaskContent"
+      ],
+      "rule_hash": "eaaf5a54d27a",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 4,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    },
+    "f8649e87-b48b-55a0-b50e-fcfaf78e3fa4": {
+      "id": "f8649e87-b48b-55a0-b50e-fcfaf78e3fa4",
+      "stem": "win_sys_service_install_suspicious_binary",
+      "title": "New Service Installed With Suspicious Binary Path",
+      "level": "high",
+      "platform": "windows",
+      "logsource": "windows/-/system",
+      "techniques": [
+        "T1543.003"
+      ],
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "data_source": "System Event ID 7045 (Service Control Manager - service installed)",
+      "falsepositives": [
+        "Endpoint security or backup agents that install their service binary under ProgramData",
+        "Vendor installers that launch their service through a cmd wrapper"
+      ],
+      "fields": [
+        "EventID",
+        "ImagePath"
+      ],
+      "rule_hash": "7e34d3edcefc",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "positives": 5,
+      "negatives": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "missed_examples": [],
+      "fp_examples": [],
+      "corpus_fp": 0,
+      "corpus_size": 948,
+      "corpus_fp_examples": []
+    }
+  }
+}

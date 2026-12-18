@@ -1,0 +1,35 @@
+title: BITS Job Used For Download Or Command Execution
+id: '981e1e56-df81-5159-8259-e40baa12262e'
+status: stable
+description: Detects bitsadmin transfer/addfile/notify-command usage and PowerShell Start-BitsTransfer from a URL, abused to download payloads and persist via BITS jobs.
+references:
+  - https://attack.mitre.org/techniques/T1197/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.defense-evasion
+  - attack.persistence
+  - attack.t1197
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_bitsadmin:
+    Image|endswith: '\bitsadmin.exe'
+    CommandLine|contains:
+      - '/transfer'
+      - '/addfile'
+      - '/setnotifycmdline'
+  selection_ps:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    CommandLine|contains|all:
+      - 'Start-BitsTransfer'
+      - 'http'
+  condition: 1 of selection_*
+falsepositives:
+  - Software updaters and deployment scripts that deliberately use BITS for bandwidth-friendly downloads
+level: medium
+data_source: Sysmon Event ID 1 (Process Creation)
+fixtures: fixtures/win_proc_bitsadmin_transfer

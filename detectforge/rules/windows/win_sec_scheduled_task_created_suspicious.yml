@@ -1,0 +1,33 @@
+title: Scheduled Task Registered With Suspicious Command
+id: 'cfced623-0039-5554-902d-77ca89beed23'
+status: stable
+description: Detects Security event 4698 where the task definition runs an interpreter, a LOLBin or a binary from a user-writable path. Catches tasks created through APIs and remote RPC that never show a schtasks command line.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_event:
+    EventID: 4698
+  selection_content:
+    TaskContent|contains:
+      - 'powershell'
+      - 'cmd.exe'
+      - 'mshta'
+      - 'wscript'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+  condition: selection_event and selection_content
+falsepositives:
+  - IT automation platforms that register tasks wrapping cmd.exe or PowerShell
+level: medium
+data_source: Security Event ID 4698 (Scheduled task created)
+fixtures: fixtures/win_sec_scheduled_task_created_suspicious

@@ -1,0 +1,4 @@
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/etc/systemd/system/update-helper.service", "Image": "/bin/bash", "User": "root", "UtcTime": "2025-03-01 08:00:00.000", "Computer": "build-03"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/etc/systemd/system/sysmon.service", "Image": "/usr/bin/python3", "User": "root", "UtcTime": "2025-03-01 08:00:37.000", "Computer": "bastion-01"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/usr/lib/systemd/system/x.service", "Image": "/usr/bin/curl", "User": "root", "UtcTime": "2025-03-01 08:01:14.000", "Computer": "build-03"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/etc/systemd/user/y.service", "Image": "/usr/bin/tee", "User": "alice", "UtcTime": "2025-03-01 08:01:51.000", "Computer": "web-01"}

@@ -1,0 +1,29 @@
+title: WMIC Used To Create A Process
+id: 'e0579d1a-59b9-5c1c-83f5-c1b2ceaa62c8'
+status: stable
+description: Detects wmic.exe executing "process call create", locally or against a remote node, a classic WMI-based remote and local execution method.
+references:
+  - https://attack.mitre.org/techniques/T1047/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.execution
+  - attack.t1047
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    - Image|endswith: '\wmic.exe'
+    - OriginalFileName: 'wmic.exe'
+  selection_cmd:
+    CommandLine|contains|all:
+      - 'process'
+      - 'call'
+      - 'create'
+  condition: selection_img and selection_cmd
+falsepositives:
+  - Legacy inventory or deployment scripts that launch installers through WMIC
+level: medium
+data_source: Sysmon Event ID 1 (Process Creation)
+fixtures: fixtures/win_proc_wmic_process_call_create

@@ -1,0 +1,4 @@
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/root/.ssh/authorized_keys", "Image": "/bin/bash", "User": "root", "UtcTime": "2025-03-01 08:00:00.000", "Computer": "web-02"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/home/deploy/.ssh/authorized_keys", "Image": "/usr/bin/vim", "User": "deploy", "UtcTime": "2025-03-01 08:00:37.000", "Computer": "bastion-01"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/home/www-data/.ssh/authorized_keys2", "Image": "/usr/bin/python3", "User": "www-data", "UtcTime": "2025-03-01 08:01:14.000", "Computer": "db-01"}
+{"_product": "linux", "_category": "file_event", "TargetFilename": "/home/alice/.ssh/authorized_keys", "Image": "/usr/bin/curl", "User": "alice", "UtcTime": "2025-03-01 08:01:51.000", "Computer": "bastion-01"}

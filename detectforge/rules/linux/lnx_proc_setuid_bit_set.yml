@@ -1,0 +1,25 @@
+title: SetUID Or SetGID Bit Set With chmod
+id: 'cd431c5a-3ea7-5e73-8bfa-74723ae27678'
+status: stable
+description: Detects chmod granting the setuid or setgid bit through symbolic (u+s, g+s, +s) or numeric (4xxx, 2xxx, 6xxx) modes, a way to plant a privilege-escalation backdoor binary.
+references:
+  - https://attack.mitre.org/techniques/T1548/001/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.001
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '/chmod'
+  selection_mode:
+    CommandLine|re|i: '\s(u\+s|g\+s|\+s|[2-7][0-7]{3})(\s|$)'
+  condition: selection_img and selection_mode
+falsepositives:
+  - Package installation scripts and hardening tools that set setuid on known system binaries
+level: high
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_setuid_bit_set

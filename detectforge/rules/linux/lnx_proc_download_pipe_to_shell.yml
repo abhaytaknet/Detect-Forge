@@ -1,0 +1,24 @@
+title: Remote Script Downloaded And Piped Straight Into A Shell
+id: '11bb6212-6cb1-5097-b306-fb3f33bffd96'
+status: stable
+description: Detects curl or wget output piped directly into sh, bash, zsh or dash (optionally through sudo), a staging pattern that executes remote content without leaving it on disk for review.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|re|i: '(curl|wget)\s[^|;]*\|\s*(sudo\s+)?(ba|z|da)?sh\b'
+  condition: selection
+falsepositives:
+  - Vendor install one-liners (for example official installers for developer tooling)
+  - Bootstrap scripts in provisioning pipelines
+level: medium
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_download_pipe_to_shell

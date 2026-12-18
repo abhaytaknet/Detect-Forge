@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DetectForge - Detection Coverage Dashboard</title>
+<style>
+:root{--bg:#0b0e14;--panel:#131824;--panel2:#1a2132;--line:#263048;--txt:#e6eaf2;--mut:#8b97b3;--ok:#30a46c;--warn:#f5b50a;--bad:#e5484d;--acc:#6e8bff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#10162a,#0b0e14)}
+h1{margin:0;font-size:22px;letter-spacing:.2px}h1 span{color:var(--acc)}
+.meta{color:var(--mut);font-size:12px}
+main{padding:22px 28px;max-width:1500px;margin:0 auto}
+section{margin-bottom:34px}
+h2{font-size:16px;margin:0 0 4px}.sub{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.1}.kpi small{color:var(--mut)}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.heat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;overflow-x:auto;padding-bottom:8px}
+.col h3{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:0 0 6px;white-space:nowrap}
+.cell{border-radius:6px;padding:6px 7px;margin-bottom:5px;font-size:11.5px;line-height:1.25;cursor:pointer;border:1px solid transparent;color:#0b0e14;min-height:40px;position:relative}
+.cell small{display:block;opacity:.75;font-size:10px}
+.cell.none{background:#171d2b;color:#6d7893;border-color:#212a40}
+.cell.sel{outline:2px solid #fff}
+.cell .badge{position:absolute;right:5px;top:4px;background:rgba(0,0,0,.35);color:#fff;border-radius:9px;padding:0 6px;font-size:10px}
+.cell.hasblind{border:2px solid #fff;box-shadow:0 0 0 2px var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin:10px 0 0;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+svg text{fill:var(--mut);font-size:10px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input,select{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:7px 10px;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--panel2);cursor:pointer;white-space:nowrap;user-select:none;font-size:11.5px;color:var(--mut)}
+tr.rule:hover{background:#171e30;cursor:pointer}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600;color:#0b0e14}
+.p-critical{background:#ff6b6b}.p-high{background:#ff9f43}.p-medium{background:#f5d90a}.p-low{background:#8ec8ff}.p-informational{background:#aab}
+.s-ok{background:var(--ok)}.s-degraded{background:var(--warn)}.s-blind{background:var(--bad);color:#fff}
+.bar{display:inline-block;height:7px;border-radius:4px;background:var(--ok);vertical-align:middle;margin-right:6px}
+.detail td{background:#0f1422;padding:14px 18px}
+.detail pre{background:#0a0d16;border:1px solid var(--line);padding:9px;border-radius:7px;white-space:pre-wrap;word-break:break-all;margin:4px 0 10px;font-size:11.5px;max-height:220px;overflow:auto}
+.detail h4{margin:10px 0 2px;font-size:12px;color:var(--acc)}
+.tag{display:inline-block;background:#1d2640;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:1px 3px 1px 0;font-size:11px}
+.scroll{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+#panel{margin-top:12px}
+.empty{color:var(--mut);font-style:italic}
+footer{color:var(--mut);font-size:12px;padding:20px 28px 40px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div><h1><span>Detect</span>Forge <small style="font-weight:400;color:var(--mut)">detection coverage &amp; quality</small></h1>
+  <div class="meta" id="meta"></div></div>
+  <div class="meta">Lab / defensive use only &middot; static report, no external requests</div>
+</header>
+<main>
+  <section><div class="kpis" id="kpis"></div></section>
+
+  <section>
+    <h2>ATT&amp;CK coverage heatmap</h2>
+    <p class="sub">Cell colour = measured quality of the rules covering the technique (mean F1 x drift weight). Click a cell for details. A white/red frame marks techniques with a <b>blind</b> rule.</p>
+    <div class="card"><div class="heat" id="heat"></div>
+      <div class="legend"><span><i style="background:#171d2b;border:1px solid #212a40"></i>no rule</span>
+      <span><i style="background:#e5484d"></i>0 (blind)</span><span><i style="background:#f5d90a"></i>50 (partial)</span><span><i style="background:#30a46c"></i>100 (validated)</span>
+      <span id="covtxt"></span></div>
+      <div id="panel"></div></div>
+  </section>
+
+  <section>
+    <h2>Trend over commits</h2>
+    <p class="sub">Every commit's rules and fixtures are re-evaluated with the current engine (git archive), so the trend is reproducible and regressions are visible at the commit that caused them.</p>
+    <div class="row2"><div class="card"><div class="meta">Quality (%): precision &middot; recall &middot; F1</div><svg id="trendQ" width="100%" height="220"></svg></div>
+    <div class="card"><div class="meta">Library size: rules &middot; techniques &middot; parent techniques</div><svg id="trendL" width="100%" height="220"></svg></div></div>
+  </section>
+
+  <section>
+    <h2>Schema drift</h2>
+    <p class="sub" id="driftsub"></p>
+    <div class="card" id="drift"></div>
+  </section>
+
+  <section>
+    <h2>Per-rule scorecards</h2>
+    <p class="sub">Precision / recall / false-positive rate on each rule's own fixtures; "corpus FP" = hits on other rules' benign fixtures. Click a row for converted queries and examples.</p>
+    <div class="tools"><input id="q" placeholder="search rule, technique, field..." size="34">
+      <select id="fp"><option value="">all platforms</option><option>windows</option><option>linux</option></select>
+      <select id="fl"><option value="">all severities</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select>
+      <select id="fs"><option value="">all drift states</option><option>ok</option><option>degraded</option><option>blind</option></select></div>
+    <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer>Generated by DetectForge &middot; <span id="foot"></span></footer>
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = v => (v * 100).toFixed(v === 1 || v === 0 ? 0 : 1) + '%';
+function lerp(a, b, t){return a.map((x, i) => Math.round(x + (b[i] - x) * t))}
+function scoreColor(s){ if (s == null) return null; const R=[229,72,77], Y=[245,217,10], G=[48,164,108]; const c = s < 50 ? lerp(R, Y, s/50) : lerp(Y, G, (s-50)/50); return `rgb(${c})`; }
+const S = D.summary, drift = D.drift.summary;
+
+$('#meta').textContent = `commit ${D.git.short || 'n/a'} · ${D.git.subject || ''} · generated ${D.generated_at}`;
+$('#foot').textContent = `${S.rules} rules · ${S.techniques} techniques · ${S.positives} attack events / ${S.negatives} benign events`;
+const kp = [
+  ['Rules', S.rules, `${S.windows_rules} Windows · ${S.linux_rules} Linux`, ''],
+  ['ATT&CK techniques', S.techniques, `${S.parent_techniques} parent techniques`, ''],
+  ['Mean precision', pct(S.mean_precision), 'on own fixtures', S.mean_precision >= .9 ? 'ok' : 'bad'],
+  ['Mean recall', pct(S.mean_recall), 'on own fixtures', S.mean_recall >= .9 ? 'ok' : 'bad'],
+  ['False-positive rate', pct(S.micro_fpr), `${S.corpus_fp} corpus-wide FPs`, S.micro_fpr <= .05 && S.corpus_fp === 0 ? 'ok' : 'bad'],
+  ['Blind rules', drift.blind, `${drift.degraded} degraded · ${drift.ok} healthy`, drift.blind ? 'bad' : 'ok'],
+  ['Test events', S.positives + S.negatives, `${S.positives} attack / ${S.negatives} benign`, ''],
+];
+$('#kpis').innerHTML = kp.map(k => `<div class="kpi ${k[3]}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('');
+
+/* ---------------- heatmap ---------------- */
+const rulesByStem = Object.fromEntries(D.rules.map(r => [r.stem, r]));
+let covered = 0, total = 0;
+$('#heat').innerHTML = D.matrix.map(col => `<div class="col"><h3>${esc(col.name)}</h3>` + col.techniques.map(t => {
+  total++; if (t.score != null) covered++;
+  const bg = scoreColor(t.score);
+  const cls = ['cell', t.score == null ? 'none' : '', t.blind.length ? 'hasblind' : ''].join(' ');
+  return `<div class="${cls}" style="${bg ? 'background:' + bg : ''}" data-t="${t.id}" data-c="${col.tactic}"><b>${t.id}</b> ${esc(t.name)}` +
+    (t.rules.length ? `<span class="badge">${t.rules.length}</span><small>${t.subs.length ? t.subs.map(s => s.id.split('.')[1]).join(' · ') + ' · ' : ''}score ${t.score}</small>` : '') + `</div>`;
+}).join('') + `</div>`).join('');
+$('#covtxt').textContent = `${covered} of ${total} technique cells in the curated matrix have at least one validated rule`;
+document.querySelectorAll('.cell').forEach(el => el.onclick = () => {
+  document.querySelectorAll('.cell.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
+  const col = D.matrix.find(c => c.tactic === el.dataset.c); const t = col.techniques.find(x => x.id === el.dataset.t);
+  $('#panel').innerHTML = `<h2>${t.id} ${esc(t.name)}</h2>` + (t.rules.length ? t.rules.map(s => { const r = rulesByStem[s];
+    return `<div><span class="pill s-${r.drift.status}">${r.drift.status}</span> <b>${esc(r.title)}</b> <span class="tag">${esc(r.stem)}</span> P ${pct(r.precision)} · R ${pct(r.recall)} · F1 ${pct(r.f1)}</div>`; }).join('')
+    : '<div class="empty">No rule covers this technique yet - a gap to prioritise.</div>');
+});
+
+/* ---------------- charts ---------------- */
+function lineChart(svg, series, xs, yMax, yFmt){
+  const W = svg.clientWidth || svg.parentNode.clientWidth || 600, H = 220, L = 38, R = 12, T = 12, B = 34;
+  const n = xs.length, X = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), Y = v => T + (H - T - B) * (1 - v / yMax);
+  let s = '';
+  for (let g = 0; g <= 4; g++){ const v = yMax * g / 4; s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#263048"/><text x="${L - 5}" y="${Y(v) + 3}" text-anchor="end">${yFmt(v)}</text>`; }
+  xs.forEach((x, i) => { s += `<text x="${X(i)}" y="${H - 18}" text-anchor="middle">${esc(x.short)}</text>`; });
+  series.forEach(se => {
+    s += `<polyline fill="none" stroke="${se.color}" stroke-width="2" points="${se.vals.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/>`;
+    se.vals.forEach((v, i) => { s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${se.color}"><title>${esc(se.name)} @ ${esc(xs[i].short)}: ${yFmt(v)}\n${esc(xs[i].subject)}</title></circle>`; });
+  });
+  s += series.map((se, i) => `<text x="${L + i * 130}" y="${H - 4}" style="fill:${se.color}">&#9632; ${se.name}</text>`).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+const H = D.history.length ? D.history : [{short: D.git.short, subject: '', summary: S}];
+lineChart($('#trendQ'), [
+  {name: 'precision', color: '#6e8bff', vals: H.map(h => h.summary.mean_precision * 100)},
+  {name: 'recall', color: '#30a46c', vals: H.map(h => h.summary.mean_recall * 100)},
+  {name: 'F1', color: '#f5b50a', vals: H.map(h => h.summary.mean_f1 * 100)},
+], H, 100, v => Math.round(v) + '%');
+const maxL = Math.max(10, ...H.map(h => h.summary.rules)) * 1.1;
+lineChart($('#trendL'), [
+  {name: 'rules', color: '#6e8bff', vals: H.map(h => h.summary.rules)},
+  {name: 'techniques', color: '#c28bff', vals: H.map(h => h.summary.techniques)},
+  {name: 'parent techniques', color: '#e5484d', vals: H.map(h => h.summary.parent_techniques || 0)},
+], H, maxL, v => Math.round(v));
+
+/* ---------------- drift ---------------- */
+$('#driftsub').textContent = `Observed schema: ${D.drift.source}. ${drift.blind} blind · ${drift.degraded} degraded · ${drift.ok} healthy of ${drift.rules} rules.` +
+  (Object.keys(drift.simulated_renames || {}).length ? ' Simulated drift: ' + Object.entries(drift.simulated_renames).map(([a, b]) => `${a} → ${b || '(dropped)'}`).join(', ') : '');
+const bad = D.rules.filter(r => r.drift.status !== 'ok');
+$('#drift').innerHTML = bad.length ? `<table><thead><tr><th>rule</th><th>state</th><th>missing fields</th><th>why</th><th>suggested rename</th></tr></thead><tbody>` +
+  bad.map(r => `<tr><td><b>${esc(r.stem)}</b></td><td><span class="pill s-${r.drift.status}">${r.drift.status}</span></td><td>${r.drift.missing.map(m => `<span class="tag">${esc(m)}</span>`).join('')}</td><td>${esc(r.drift.reason)}${r.drift.replay_recall != null ? `<br><small>replayed recall: ${pct(r.drift.replay_recall)}</small>` : ''}</td><td>${Object.entries(r.drift.suggestions).map(([f, c]) => `<div><code>${esc(f)}</code> → ${c.map(x => `<code>${esc(x.field)}</code> (${x.score})`).join(', ')}</div>`).join('') || '<span class="empty">-</span>'}</td></tr>`).join('') + '</tbody></table>'
+  : '<span style="color:var(--ok)">&#10003; Every rule\'s fields are present in the observed schema - no blind rules.</span>';
+
+/* ---------------- scorecards ---------------- */
+const cols = [['title', 'rule'], ['platform', 'os'], ['level', 'severity'], ['techniques', 'ATT&CK'], ['precision', 'precision'], ['recall', 'recall'], ['f1', 'F1'], ['fpr', 'FPR'], ['corpus_fp', 'corpus FP'], ['counts', 'TP/FP/FN/TN'], ['drift', 'drift']];
+const sevRank = {critical: 4, high: 3, medium: 2, low: 1, informational: 0};
+let sortKey = 'level', sortDir = -1;
+$('#tbl thead').innerHTML = '<tr>' + cols.map(c => `<th data-k="${c[0]}">${c[1]}</th>`).join('') + '</tr>';
+document.querySelectorAll('#tbl th').forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; draw(); });
+['#q', '#fp', '#fl', '#fs'].forEach(s => $(s).oninput = draw);
+const val = (r, k) => k === 'level' ? sevRank[r.level] : k === 'drift' ? r.drift.status : k === 'techniques' ? r.techniques[0] : k === 'counts' ? r.fp + r.fn : r[k];
+function draw(){
+  const q = $('#q').value.toLowerCase(), fp = $('#fp').value, fl = $('#fl').value, fs = $('#fs').value;
+  const rows = D.rules.filter(r => (!fp || r.platform === fp) && (!fl || r.level === fl) && (!fs || r.drift.status === fs) &&
+    (!q || (r.title + r.stem + r.techniques.join(' ') + r.fields.join(' ')).toLowerCase().includes(q)))
+    .sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x > y ? 1 : x < y ? -1 : a.stem.localeCompare(b.stem)) * sortDir; });
+  const color = v => v >= .95 ? 'var(--ok)' : v >= .8 ? 'var(--warn)' : 'var(--bad)';
+  $('#tbl tbody').innerHTML = rows.map((r, i) => `<tr class="rule" data-i="${i}"><td><b>${esc(r.title)}</b><br><small style="color:var(--mut)">${esc(r.stem)}</small></td><td>${r.platform}</td><td><span class="pill p-${r.level}">${r.level}</span></td><td>${r.techniques.map(t => `<span class="tag">${t}</span>`).join('')}</td>` +
+    [r.precision, r.recall, r.f1].map(v => `<td><span class="bar" style="width:${Math.round(v * 44)}px;background:${color(v)}"></span>${pct(v)}</td>`).join('') +
+    `<td>${pct(r.fpr)}</td><td>${r.corpus_fp}</td><td>${r.tp}/${r.fp}/${r.fn}/${r.tn}</td><td><span class="pill s-${r.drift.status}">${r.drift.status}</span></td></tr>`).join('');
+  document.querySelectorAll('tr.rule').forEach(tr => tr.onclick = () => {
+    const nx = tr.nextElementSibling; if (nx && nx.classList.contains('detail')) { nx.remove(); return; }
+    const r = rows[+tr.dataset.i], d = document.createElement('tr'); d.className = 'detail';
+    d.innerHTML = `<td colspan="${cols.length}"><div>${esc(r.description)}</div>
+      <h4>Data source</h4>${esc(r.data_source)} <span class="tag">${esc(r.logsource)}</span>
+      <h4>Fields the rule depends on</h4>${r.fields.map(f => `<span class="tag">${esc(f)}</span>`).join('')}
+      <h4>Known false-positive sources</h4><ul>${r.falsepositives.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <h4>Fixtures</h4>${r.positives} attack events · ${r.negatives} benign events (<code>${esc(r.fixtures)}</code>)
+      ${r.missed_examples.length ? `<h4>Missed attack events</h4><pre>${esc(JSON.stringify(r.missed_examples, null, 1))}</pre>` : ''}
+      ${r.fp_examples.length ? `<h4>False-positive events</h4><pre>${esc(JSON.stringify(r.fp_examples, null, 1))}</pre>` : ''}
+      <h4>Splunk SPL</h4><pre>${esc(r.queries.spl)}</pre><h4>Elastic EQL</h4><pre>${esc(r.queries.eql)}</pre><h4>Local DuckDB SQL</h4><pre>${esc(r.queries.sql)}</pre></td>`;
+    tr.after(d);
+  });
+}
+draw();
+</script>
+</body>
+</html>

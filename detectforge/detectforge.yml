@@ -1,0 +1,15 @@
+# DetectForge quality gates. Every value is enforced by `detectforge evaluate --gate`,
+# by the pytest suite and by the GitHub Actions workflow.
+gates:
+  min_precision: 0.90        # per rule, on its own fixtures
+  min_recall: 0.90           # per rule, on its own fixtures
+  max_fpr: 0.05              # per rule, false-positive rate on its own negative fixture
+  max_corpus_fp: 0           # hits allowed on *other* rules' benign fixtures (same log source)
+  min_positive_events: 3     # fixture size floor
+  min_negative_events: 15
+regression:
+  tolerance: 0.0             # allowed precision/recall drop versus the base commit
+  fpr_tolerance: 0.0         # allowed FPR increase versus the base commit
+library:
+  min_rules: 40
+  min_techniques: 15

@@ -1,0 +1,36 @@
+title: Passwordless Sudo Rule Written To sudoers
+id: '55beadb4-c742-59b4-9172-61601526746c'
+status: stable
+description: Detects shell commands that append or write NOPASSWD or ALL=(ALL) sudo rules into /etc/sudoers or /etc/sudoers.d, granting silent root escalation.
+references:
+  - https://attack.mitre.org/techniques/T1548/003/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_target:
+    CommandLine|contains:
+      - '/etc/sudoers'
+  selection_content:
+    CommandLine|contains:
+      - 'NOPASSWD'
+      - 'ALL=(ALL)'
+  selection_write:
+    CommandLine|contains:
+      - '>>'
+      - ' > '
+      - 'tee '
+      - 'sed -i'
+      - 'cp '
+      - 'mv '
+  condition: selection_target and selection_content and selection_write
+falsepositives:
+  - Provisioning scripts that deliberately create sudoers.d drop-ins for automation users
+level: high
+data_source: auditd EXECVE / Sysmon for Linux Event ID 1 (process creation)
+fixtures: fixtures/lnx_proc_sudoers_nopasswd_modification

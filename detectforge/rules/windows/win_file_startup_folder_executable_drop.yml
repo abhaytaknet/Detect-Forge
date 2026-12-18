@@ -1,0 +1,39 @@
+title: Executable Or Script Written To Startup Folder
+id: '51b4a8c9-a020-5b83-849f-3a506e62e857'
+status: stable
+description: Detects creation of executables, shortcuts or scripts in a Windows Start Menu Startup folder by anything other than the Windows installer, a persistence mechanism that survives reboot.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection_path:
+    TargetFilename|contains: '\Start Menu\Programs\Startup\'
+  selection_ext:
+    TargetFilename|endswith:
+      - '.exe'
+      - '.lnk'
+      - '.bat'
+      - '.cmd'
+      - '.vbs'
+      - '.vbe'
+      - '.js'
+      - '.jse'
+      - '.hta'
+      - '.ps1'
+      - '.dll'
+  filter_installer:
+    Image|endswith: '\msiexec.exe'
+  condition: selection_path and selection_ext and not filter_installer
+falsepositives:
+  - Users pinning a program shortcut to Startup through Explorer
+  - Software installers that are not MSI based
+level: medium
+data_source: Sysmon Event ID 11 (File Create)
+fixtures: fixtures/win_file_startup_folder_executable_drop

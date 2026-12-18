@@ -1,0 +1,41 @@
+title: New Service Installed With Suspicious Binary Path
+id: 'f8649e87-b48b-55a0-b50e-fcfaf78e3fa4'
+status: stable
+description: Detects Service Control Manager event 7045 where the service ImagePath is a shell command, PowerShell, a LOLBin, a named pipe or a file in Temp, Public or ProgramData, a pattern used by PsExec-like tooling and persistence implants.
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+author: DetectForge Team
+date: 2025-03-01
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_event:
+    EventID: 7045
+  selection_binary:
+    ImagePath|contains:
+      - '%COMSPEC%'
+      - 'cmd.exe /c'
+      - 'powershell'
+      - 'mshta'
+      - 'rundll32'
+      - '\\.\pipe\'
+      - '\Windows\Temp\'
+      - '\AppData\Local\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  selection_bare_shell:
+    ImagePath|startswith:
+      - 'cmd.exe'
+      - 'cmd /c'
+  condition: selection_event and (selection_binary or selection_bare_shell)
+falsepositives:
+  - Endpoint security or backup agents that install their service binary under ProgramData
+  - Vendor installers that launch their service through a cmd wrapper
+level: high
+data_source: System Event ID 7045 (Service Control Manager - service installed)
+fixtures: fixtures/win_sys_service_install_suspicious_binary
