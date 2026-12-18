@@ -260,9 +260,9 @@ As documented in [`detectforge/README.md`](detectforge/README.md) and Section 7 
 If you reference DetectForge or its methodology in research or engineering work:
 
 ```bibtex
-@misc{taknet2026detectforge,
+@misc{abhaytaknet2026detectforge,
   title        = {DetectForge: Detection-as-Code with Measurable Proof of Correctness, Coverage and Resilience to Log-Schema Drift},
-  author       = {Taknet, Abhay Singh},
+  author       = {Abhay Singh Taknet},
   organization = {Ahamoris Labs},
   howpublished = {Ahamoris Labs (Cybersecurity Technical Report)},
   address      = {India},
